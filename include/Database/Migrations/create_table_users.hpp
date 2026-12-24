@@ -10,6 +10,14 @@ public:
 		SQLSchemaBuilder builder("users");
 		std::vector<std::string> queries;
 
-		queries.push_back(builder)
+		queries.push_back(builder
+			.AddColumn("ID SERIAL PRIMARY KEY")
+			.createTable());
+		return queries;
+	}
+
+	static std::string down() {
+		SQLSchemaBuilder builder("users");
+		return builder.DropTable();
 	}
 }

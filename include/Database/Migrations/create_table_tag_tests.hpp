@@ -10,6 +10,9 @@ public:
 		SQLSchemaBuilder builder("tagtests");
 		std::vector<std::string> queries;
 
-		queries.push_back(builder .AddColumn);
+		queries.push_back(builder 
+			.AddColumn("id SERIAL PRIMARY KEY")
+			.AddForeignKey("");
+
 	}
 }

@@ -11,5 +11,7 @@
 #include "../include/Database/Migrations/create_table_tests.hpp"
 #include "../include/Database/Migrations/create_table_questions.hpp"
 #include "../include/Database/Migrations/create_table_answers.hpp"
+#include "../include/Database/Migrations/create_table_users.hpp"
+#include "../include/Database/Migrations/create_table_tags.hpp"
 
 // TODO: установите здесь ссылки на дополнительные заголовки, требующиеся для программы.

@@ -4,7 +4,7 @@
 
 using namespace brazier;
 
-class createTableTags :: public BaseMigration(createTableTags) {
+class createTableTags : public BaseMigration<createTableTags> {
 public:
 	static std::vector<std::string> up() {
 		SQLSchemaBuilder builder("tags");
@@ -12,15 +12,16 @@ public:
 
 		queries.push_back(builder
 			.AddColumn("id SERIAL PRIMARY KEY"))
-			.AddColumn("")
-			.AddColumn("")
+			.AddColumn("description VARCHAR(255) NOT NULL")
+			.AddColumn("name VARCHAR(255) NOT NULL")
 			.CreateTable());
 
-		return queries;
+			return queries;
 	}
 
 	static std::string down() {
-		SQLSchemaBuilder builder 
+		SQLSchemaBuilder builder("tags");
+		return builder.DropTable();
 	}
 
-}
+};
